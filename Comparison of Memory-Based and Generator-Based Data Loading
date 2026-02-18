@@ -1,0 +1,58 @@
+# Module 1: Comparison of Memory-Based and Generator-Based Data Loading
+
+# Import necessary libraries
+import os
+from glob import glob
+from matplotlib import pyplot as plt
+from matplotlib.image import imread
+
+# Define directories
+dir_non_agri = './images_dataSAT/class_0_non_agri/'
+dir_agri = './images_dataSAT/class_1_agri/'
+
+# -------------------------------
+# Task 1: Determine the shape of a single image
+# -------------------------------
+# Load a single image from non-agricultural images
+image_data = imread(os.path.join(dir_non_agri, os.listdir(dir_non_agri)[0]))
+print("Shape of a single image:", image_data.shape)
+
+# -------------------------------
+# Task 2: Display the first four images in non-agri directory
+# -------------------------------
+non_agri_files = sorted(os.listdir(dir_non_agri))[:4]
+
+plt.figure(figsize=(10,5))
+for i, file in enumerate(non_agri_files):
+    img = imread(os.path.join(dir_non_agri, file))
+    plt.subplot(1, 4, i+1)
+    plt.imshow(img)
+    plt.axis('off')
+    plt.title(f'Image {i+1}')
+plt.suptitle("First 4 Non-Agricultural Images")
+plt.show()
+
+# -------------------------------
+# Task 3: Create a list of full file paths for agricultural images
+# -------------------------------
+agri_images_paths = sorted(glob(os.path.join(dir_agri, '*')))
+print("First 5 paths of agricultural images:", agri_images_paths[:5])
+
+# -------------------------------
+# Task 4: Determine the number of agricultural images
+# -------------------------------
+num_agri_images = len(agri_images_paths)
+print("Number of agricultural images:", num_agri_images)
+
+# -------------------------------
+# Task 5: Display the first four agricultural images
+# -------------------------------
+plt.figure(figsize=(10,5))
+for i, img_path in enumerate(agri_images_paths[:4]):
+    img = imread(img_path)
+    plt.subplot(1, 4, i+1)
+    plt.imshow(img)
+    plt.axis('off')
+    plt.title(f'Image {i+1}')
+plt.suptitle("First 4 Agricultural Images")
+plt.show()
